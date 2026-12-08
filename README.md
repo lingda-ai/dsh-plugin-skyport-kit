@@ -29,7 +29,7 @@
 
 ![空港 · 今日总览](docs/assets/panel.png)
 
-> 真实渲染：元包装完后的总览面板。实测环境：DeepSeek Harness 0.2.3-alpha.3 的 web profile + 本插件 0.1.x，完整记录见 [dsh-desktop/docs/verified-install.md](https://github.com/lingda-ai/dsh-desktop/blob/main/docs/verified-install.md)。
+> 真实渲染：元包装完后的总览面板。实测环境：DeepSeek Harness 0.2.3-alpha.3 的 web profile + 本插件 0.1.x，安装步骤、验证结论与踩坑记录见 [dsh-desktop/docs/verified-install.md](https://github.com/lingda-ai/dsh-desktop/blob/main/docs/verified-install.md)。
 
 包内五件：[空港](https://github.com/lingda-ai/dsh-plugin-skyport)、[账本](https://github.com/lingda-ai/dsh-plugin-ledger)、[航油](https://github.com/lingda-ai/dsh-plugin-quota)、[黑匣子](https://github.com/lingda-ai/dsh-plugin-replay)、[机库](https://github.com/lingda-ai/dsh-plugin-vault)。塔台与链路不在元包里，按需单独装。
 
