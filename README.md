@@ -25,6 +25,14 @@
 | 塔台 Tower | `dsh-plugin-tower` | 谁在跑、谁卡住、谁等你放行 | 单独装 |
 | 链路 HubLink | `@lingda-ai/dsh-plugin-hublink` | 用量/策略/权限判定上报到 Hub | 需 Hub，单独装 |
 
+## 在 DSH Desktop 里长什么样
+
+![空港套件五个面板的位置](docs/assets/panel-map.png)
+
+> 布局示意：元包一次装齐的五个面板，就是图里的这五块。真实渲染随版本与窗口宽度调整。
+
+包内五件：[空港](https://github.com/lingda-ai/dsh-plugin-skyport)、[账本](https://github.com/lingda-ai/dsh-plugin-ledger)、[航油](https://github.com/lingda-ai/dsh-plugin-quota)、[黑匣子](https://github.com/lingda-ai/dsh-plugin-replay)、[机库](https://github.com/lingda-ai/dsh-plugin-vault)。塔台与链路不在元包里，按需单独装。
+
 ## 安装（一条命令）
 
 ```bash
