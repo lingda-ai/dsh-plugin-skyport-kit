@@ -27,9 +27,9 @@
 
 ## 在 DSH Desktop 里长什么样
 
-![空港套件五个面板的位置](docs/assets/panel-map.png)
+![空港 · 今日总览](docs/assets/panel.png)
 
-> 布局示意：元包一次装齐的五个面板，就是图里的这五块。真实渲染随版本与窗口宽度调整。
+> 真实渲染：元包装完后的总览面板。实测环境：DeepSeek Harness 0.2.3-alpha.3 的 web profile + 本插件 0.1.x，完整记录见 [dsh-desktop/docs/verified-install.md](https://github.com/lingda-ai/dsh-desktop/blob/main/docs/verified-install.md)。
 
 包内五件：[空港](https://github.com/lingda-ai/dsh-plugin-skyport)、[账本](https://github.com/lingda-ai/dsh-plugin-ledger)、[航油](https://github.com/lingda-ai/dsh-plugin-quota)、[黑匣子](https://github.com/lingda-ai/dsh-plugin-replay)、[机库](https://github.com/lingda-ai/dsh-plugin-vault)。塔台与链路不在元包里，按需单独装。
 
