@@ -1,14 +1,29 @@
-# 空港套件 Skyport Kit（元包）
+> **收录声明 / Listing statement**：本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+> This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
+> 分类 / Category：UI 与体验（`interface`）
 
-`@lingda-ai/dsh-plugin-skyport-kit` 是一个 **bundle 包**：装它一个，五个面板一起上。
+# 空港套件 Skyport Kit · 单机五件一次装齐
 
-| 面板 | 包 | 看什么 |
-|---|---|---|
-| 空港 Skyport | `@lingda-ai/dsh-plugin-skyport` | 今天这台机器怎么样（一屏结论） |
-| 黑匣子 Black Box | `@lingda-ai/dsh-plugin-replay` | 单会话逐步花了多少、缓存省了多少 |
-| 航油 Fuel | `@lingda-ai/dsh-plugin-quota` | 本周期还剩多少额度、到线怎么处理 |
-| 机库 Hangar | `@lingda-ai/dsh-plugin-vault` | 最近备份、当前配置与哪份快照不同 |
-| 账本 Ledger | `@lingda-ai/dsh-plugin-ledger` | 会话/日/月成本记账与快照 |
+> **空港套件 · Skyport Agent Ops**
+> 本仓是套件的**入口元包**：一次装齐单机可自足的五块面板——空港（总览）· 账本（成本）· 航油（预算）· 黑匣子（回放）· 机库（回滚）。套件另有两件：塔台（值守）单机可用但按需单独装；链路（审计归集）必须接 Hub 控制台，故不默认装入。
+> 五件共用同一份价格表、同一套审计口径。
+> **能力边界**：装完即单机可用，无需任何服务端；跨机归集与集中策略需 Hub，由「链路 / hublink」接入。
+>
+> 同套件：[账本](https://github.com/lingda-ai/dsh-plugin-ledger) · [航油](https://github.com/lingda-ai/dsh-plugin-quota) · [黑匣子](https://github.com/lingda-ai/dsh-plugin-replay) · [塔台](https://github.com/lingda-ai/dsh-plugin-tower) · [链路](https://github.com/lingda-ai/dsh-plugin-hublink) · [机库](https://github.com/lingda-ai/dsh-plugin-vault) · [空港](https://github.com/lingda-ai/dsh-plugin-skyport)
+>
+> *The entry bundle for the Skyport suite: five standalone panes in one install — overview, cost ledger, budget, replay and rollback. Watchtower installs separately; the audit relay needs the Hub console, so it is never bundled by default. One price table, one audit trail.*
+
+`@lingda-ai/dsh-plugin-skyport-kit` 是一个 **bundle 包**（只带 `dsh.bundle.patch`，没有 `apply`）：装它一个，五块面板一起上。
+
+| 岗位 | 包 | 看什么 | 元包 |
+|---|---|---|---|
+| 空港 Skyport | `@lingda-ai/dsh-plugin-skyport` | 今天这台机器怎么样（一屏结论） | ✅ |
+| 账本 Ledger | `@lingda-ai/dsh-plugin-ledger` | 会话/日/月成本记账与快照 | ✅ |
+| 航油 Fuel | `@lingda-ai/dsh-plugin-quota` | 本周期还剩多少额度、到线怎么处理 | ✅ |
+| 黑匣子 Blackbox | `@lingda-ai/dsh-plugin-replay` | 单会话逐步花了多少、缓存省了多少 | ✅ |
+| 机库 Hangar | `@lingda-ai/dsh-plugin-vault` | 最近备份、当前配置与哪份快照不同 | ✅ |
+| 塔台 Tower | `dsh-plugin-tower` | 谁在跑、谁卡住、谁等你放行 | 单独装 |
+| 链路 HubLink | `@lingda-ai/dsh-plugin-hublink` | 用量/策略/权限判定上报到 Hub | 需 Hub，单独装 |
 
 ## 安装（一条命令）
 
@@ -18,6 +33,19 @@ dsh plugin --profile web add @lingda-ai/dsh-plugin-skyport-kit
 
 然后正常启动 DSH（web profile 直接用 `dsh --profile <名字> --no-open --port <端口>`），
 右栏默认是收起的，点右上角「打开右侧边栏」，再从「新标签页」里选中对应面板。
+
+## 塔台与链路怎么装
+
+```bash
+# 塔台：多会话值守，单机即可用
+dsh plugin --profile web add dsh-plugin-tower
+
+# 链路：先把 Hub 地址准备好再装，否则插件会拒绝启动（避免半配置状态下无限堆积 spool）
+dsh plugin --profile web add @lingda-ai/dsh-plugin-hublink
+```
+
+链路不默认进元包是刻意的：它必须先在 Hub 控制台领取一次性 token 并写入 `hubUrl`，
+否则启动即失败。元包不该把"装完就报错"的东西塞给所有人。
 
 ## 也可以只装一个
 
@@ -37,13 +65,3 @@ DSH 0.2.x 本体要求 Node ≥ 24.9，以其声明为准。
 
 跟随宿主界面语言（宿主设置里切语言，面板即时跟着切），只维护中英两本字典，
 其它语种回落英文；全判不出来时兜底中文。账本（ledger）目前只有中文文案。
-
-## 许可
-
-Apache-2.0，全文见 `LICENSE`。源码在同仓 `packages/*`；本包只提供 bundle 装配，不含业务代码。
-
-## 收录
-
-本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
-
-This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
