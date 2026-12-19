@@ -23,7 +23,7 @@
 | 黑匣子 Blackbox | `@lingda-ai/dsh-plugin-replay` | 单会话逐步花了多少、缓存省了多少 | ✅ |
 | 机库 Hangar | `@lingda-ai/dsh-plugin-vault` | 最近备份、当前配置与哪份快照不同 | ✅ |
 | 塔台 Tower | `dsh-plugin-tower` | 谁在跑、谁卡住、谁等你放行 | 单独装 |
-| 链路 HubLink | `@lingda-ai/dsh-plugin-hublink` | 用量/策略/权限判定上报到 Hub | 需 Hub，单独装 |
+| 链路 HubLink | `dsh-plugin-hublink` | 用量/策略/权限判定上报到 Hub | 需 Hub，单独装 |
 
 ## 在 DSH Desktop 里长什么样
 
@@ -49,7 +49,7 @@ dsh plugin --profile web add @lingda-ai/dsh-plugin-skyport-kit
 dsh plugin --profile web add dsh-plugin-tower
 
 # 链路：先把 Hub 地址准备好再装，否则插件会拒绝启动（避免半配置状态下无限堆积 spool）
-dsh plugin --profile web add @lingda-ai/dsh-plugin-hublink
+dsh plugin --profile web add dsh-plugin-hublink
 ```
 
 链路不默认进元包是刻意的：它必须先在 Hub 控制台领取一次性 token 并写入 `hubUrl`，
