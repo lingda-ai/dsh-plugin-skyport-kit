@@ -1,3 +1,8 @@
+> **本仓库已迁移 → [`lingdawork/dsh-plugin-skyport-kit`](https://github.com/lingdawork/dsh-plugin-skyport-kit)**
+> 本仓仅作只读存档，后续开发、Issue 与 Release 全部在新仓进行；npm 包名不变（`@lingda-ai/dsh-plugin-skyport-kit`），已发布版本可继续安装。
+>
+> **This repository has moved → [`lingdawork/dsh-plugin-skyport-kit`](https://github.com/lingdawork/dsh-plugin-skyport-kit)**. This repo is a read-only archive; development, issues and releases continue in the new repo. The npm package name is unchanged (`@lingda-ai/dsh-plugin-skyport-kit`).
+
 > **收录声明 / Listing statement**：本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
 > This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
 > 分类 / Category：UI 与体验（`interface`）
